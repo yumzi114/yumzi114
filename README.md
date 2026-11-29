@@ -112,8 +112,21 @@
 
 ### GITHUB COMMUNITY
 
-<img src="./metrics/followers.svg" width="49%" alt="Followers"/>
-<img src="./metrics/contributors.svg" width="49%" alt="Contributors"/>
+<div align="center">
+
+<img
+  src="./metrics/followers.svg"
+  width="98%"
+  alt="GitHub Followers"
+/>
+
+<br/>
+
+<img
+  src="./metrics/contributors.svg"
+  width="98%"
+  alt="Repository Contributors"
+/>
 
 </div>
 
