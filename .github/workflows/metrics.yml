@@ -125,8 +125,8 @@ jobs:
 
           plugin_people: yes
           plugin_people_types: followers
-          plugin_people_limit: 150
-          plugin_people_size: 40
+          plugin_people_limit: 32
+          plugin_people_size: 32
 
 
       # ==========================================
