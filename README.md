@@ -1,7 +1,11 @@
 
 <div align="center">
 
-<img src="./assets/space-hero.svg" width="100%" alt="CloudEOM Dark Space Engineering"/>
+<img
+  src="./assets/space-hero.svg"
+  width="100%"
+  alt="CloudEOM - Dark Space Engineering"
+/>
 
 <br/>
 
@@ -20,7 +24,11 @@
 
 <div align="center">
 
-<img src="./assets/engineering-panel.svg" width="100%" alt="Engineering Systems"/>
+<img
+  src="./assets/engineering-panel.svg"
+  width="100%"
+  alt="Engineering Systems"
+/>
 
 </div>
 
@@ -30,28 +38,38 @@
 
 <div align="center">
 
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=yumzi114&theme=tokyonight" width="49%" alt="Languages by Commit"/>
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=yumzi114&theme=tokyonight" width="49%" alt="Languages by Repository"/>
+<img
+  src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=yumzi114&theme=tokyonight"
+  width="49%"
+  alt="Languages by Commit"
+/>
+<img
+  src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=yumzi114&theme=tokyonight"
+  width="49%"
+  alt="Languages by Repository"
+/>
 
 <br/>
 
 ### SOURCE CODE ANALYSIS
 
-<img src="./metrics/languages.svg" width="98%" alt="Source Code Analysis"/>
+<img
+  src="./metrics/languages.svg"
+  width="98%"
+  alt="Repository Language Analysis"
+/>
 
 <br/>
 
+### AUTHORED CODE LANGUAGES
 
-<h3>AUTHORED CODE LANGUAGES</h3>
+<img
+  src="./metrics/authored-languages.svg"
+  width="98%"
+  alt="Authored Code Languages"
+/>
 
-<div align="center">
-  <img
-    src="./metrics/recent-languages.svg"
-    width="98%"
-    alt="Languages from Authored Commits"
-  />
 </div>
-
 
 ---
 
@@ -59,13 +77,24 @@
 
 <div align="center">
 
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=yumzi114&theme=tokyonight" width="98%" alt="Profile Details"/>
+<img
+  src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=yumzi114&theme=tokyonight"
+  width="98%"
+  alt="GitHub Profile Summary"
+/>
 
 <br/>
 
-<img src="https://github-readme-stats.vercel.app/api?username=yumzi114&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=38BDF8&icon_color=38BDF8&text_color=C9D1D9&rank_icon=github" width="59%" alt="GitHub Statistics"/>
-
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=yumzi114&theme=tokyonight&timeZone=Asia%2FSeoul" width="39%" alt="Productive Time"/>
+<img
+  src="https://github-readme-stats.vercel.app/api?username=yumzi114&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=38BDF8&icon_color=38BDF8&text_color=C9D1D9&rank_icon=github"
+  width="59%"
+  alt="GitHub Statistics"
+/>
+<img
+  src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=yumzi114&theme=tokyonight&timeZone=Asia%2FSeoul"
+  width="39%"
+  alt="Productive Time"
+/>
 
 </div>
 
@@ -80,17 +109,34 @@
 </div>
 
 <!-- BEGIN ACTIVITY-GRAPH -->
+
+<div align="center">
+
 <picture>
-  <source media="(max-width: 767px)" srcset="activity-graph-mobile.svg">
-  <img src="activity-graph.svg" alt="Activity Graph" width="100%">
+  <source
+    media="(max-width: 600px)"
+    srcset="./activity-graph-mobile.svg"
+  />
+  <img
+    src="./activity-graph.svg"
+    width="100%"
+    alt="GitHub Activity Graph"
+  />
 </picture>
+
+</div>
+
 <!-- END ACTIVITY-GRAPH -->
 
 <div align="center">
 
 ### 3D CONTRIBUTION CALENDAR
 
-<img src="./profile-3d-contrib/profile-night-view.svg" width="100%" alt="GitHub 3D Contribution Calendar"/>
+<img
+  src="./profile-3d-contrib/profile-night-view.svg"
+  width="100%"
+  alt="GitHub 3D Contribution Calendar"
+/>
 
 </div>
 
@@ -102,19 +148,25 @@
 
 ### STARRED TECHNOLOGIES
 
-<img src="./metrics/topics.svg" width="98%" alt="Starred Topics"/>
+<img
+  src="./metrics/topics.svg"
+  width="98%"
+  alt="Starred Technologies"
+/>
 
 <br/>
 
 ### RECENTLY STARRED REPOSITORIES
 
-<img src="./metrics/recent-stars.svg" width="98%" alt="Recently Starred Repositories"/>
+<img
+  src="./metrics/recent-stars.svg"
+  width="98%"
+  alt="Recently Starred Repositories"
+/>
 
 <br/>
 
-### GITHUB COMMUNITY
-
-<div align="center">
+### GITHUB FOLLOWERS
 
 <img
   src="./metrics/followers.svg"
@@ -123,6 +175,8 @@
 />
 
 <br/>
+
+### REPOSITORY CONTRIBUTORS
 
 <img
   src="./metrics/contributors.svg"
