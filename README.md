@@ -19,154 +19,73 @@
 ## 01 / ENGINEERING
 
 <div align="center">
-
-<img
-  src="./assets/engineering-panel.svg"
-  width="100%"
-  alt="Engineering Systems"
-/>
-
+  <img src="./assets/engineering-panel.svg" width="100%" alt="Engineering Systems"/>
 </div>
 
 ---
 
-## 02 / PROGRAMMING LANGUAGES
+## 02 / CODE ANALYTICS
 
 <div align="center">
 
-<img
-  src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=yumzi114&theme=tokyonight"
-  width="48%"
-  alt="Languages by Commit"
-/>
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=yumzi114&theme=tokyonight" width="49%" alt="Languages by Commit"/>
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=yumzi114&theme=tokyonight" width="49%" alt="Languages by Repository"/>
 
-<img
-  src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=yumzi114&theme=tokyonight"
-  width="48%"
-  alt="Languages by Repository"
-/>
-
-<br/>
-
-### Source Code Analysis
-
-<img
-  src="./metrics/languages.svg"
-  width="90%"
-  alt="Source Code Language Analysis"
-/>
+<img src="./metrics/languages.svg" width="98%" alt="Source Code Analysis"/>
 
 </div>
 
 ---
 
-## 03 / GITHUB STATISTICS
+## 03 / GITHUB OVERVIEW
 
 <div align="center">
 
-<img
-  src="https://github-readme-stats.vercel.app/api?username=yumzi114&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=38BDF8&icon_color=38BDF8&text_color=C9D1D9&rank_icon=github"
-  width="65%"
-  alt="GitHub Statistics"
-/>
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=yumzi114&theme=tokyonight" width="98%" alt="Profile Details"/>
 
-<br/>
+<img src="https://github-readme-stats.vercel.app/api?username=yumzi114&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=38BDF8&icon_color=38BDF8&text_color=C9D1D9&rank_icon=github" width="60%" alt="GitHub Stats"/>
 
-<img
-  src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=yumzi114&theme=tokyonight"
-  width="98%"
-  alt="GitHub Profile Summary"
-/>
-
-<br/>
-
-<img
-  src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=yumzi114&theme=tokyonight"
-  width="48%"
-  alt="GitHub Summary Statistics"
-/>
-
-<img
-  src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=yumzi114&theme=tokyonight&timeZone=Asia%2FSeoul"
-  width="48%"
-  alt="Productive Time"
-/>
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=yumzi114&theme=tokyonight&timeZone=Asia%2FSeoul" width="38%" alt="Productive Time"/>
 
 </div>
 
 ---
 
-## 04 / GITHUB ACTIVITY
+## 04 / CONTRIBUTION ACTIVITY
 
 <!-- BEGIN ACTIVITY-GRAPH -->
 
 <div align="center">
-
-<picture>
-  <source
-    media="(max-width: 600px)"
-    srcset="./activity-graph-mobile.svg"
-  />
-  <img
-    src="./activity-graph.svg"
-    width="100%"
-    alt="GitHub Activity Graph"
-  />
-</picture>
-
+  <picture>
+    <source media="(max-width: 600px)" srcset="./activity-graph-mobile.svg"/>
+    <img src="./activity-graph.svg" width="100%" alt="GitHub Activity Graph"/>
+  </picture>
 </div>
 
 <!-- END ACTIVITY-GRAPH -->
 
 ---
 
-## 05 / STARRED TECHNOLOGIES
+## 05 / COMMUNITY & INTERESTS
 
 <div align="center">
 
-<img
-  src="./metrics/topics.svg"
-  width="95%"
-  alt="GitHub Starred Topics"
-/>
+<img src="./metrics/topics.svg" width="98%" alt="Starred Topics"/>
+
+<img src="./metrics/followers.svg" width="49%" alt="Followers"/>
+<img src="./metrics/contributors.svg" width="49%" alt="Contributors"/>
 
 </div>
 
 ---
 
-## 06 / GITHUB COMMUNITY
+## 06 / CONNECT
 
 <div align="center">
 
-### Followers
+[![CloudEOM](https://img.shields.io/badge/WEBSITE-CLOUDEOM.COM-00BFFF?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.cloudeom.com/)
 
-<img
-  src="./metrics/followers.svg"
-  width="95%"
-  alt="GitHub Followers"
-/>
-
-<br/>
-
-### Contributors
-
-<img
-  src="./metrics/contributors.svg"
-  width="95%"
-  alt="Repository Contributors"
-/>
-
-</div>
-
----
-
-## 07 / CONNECT
-
-<div align="center">
-
-[![Website](https://img.shields.io/badge/CLOUDEOM.COM-WEBSITE-00BFFF?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.cloudeom.com/)
-
-[![GitHub](https://img.shields.io/badge/yumzi114-GITHUB-16243D?style=for-the-badge&logo=github&logoColor=white)](https://github.com/yumzi114)
+[![GitHub](https://img.shields.io/badge/GITHUB-yumzi114-16243D?style=for-the-badge&logo=github&logoColor=white)](https://github.com/yumzi114)
 
 <br/>
 
