@@ -20,7 +20,11 @@
 
 <div align="center">
 
-<img src="./assets/engineering-panel.svg" width="100%" alt="Engineering Systems"/>
+<img
+  src="./assets/engineering-panel.svg"
+  width="100%"
+  alt="Engineering Systems"
+/>
 
 </div>
 
@@ -31,12 +35,13 @@
 <div align="center">
 
 <img
-  src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=yumzi114&theme=tokyonight&animation=load"
+  src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=yumzi114&theme=tokyonight"
   width="48%"
   alt="Languages by Commit"
 />
+
 <img
-  src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=yumzi114&theme=tokyonight&animation=load"
+  src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=yumzi114&theme=tokyonight"
   width="48%"
   alt="Languages by Repository"
 />
@@ -68,7 +73,7 @@
 <br/>
 
 <img
-  src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=yumzi114&theme=tokyonight&animation=draw"
+  src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=yumzi114&theme=tokyonight"
   width="98%"
   alt="GitHub Profile Summary"
 />
@@ -76,12 +81,13 @@
 <br/>
 
 <img
-  src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=yumzi114&theme=tokyonight&animation=load"
+  src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=yumzi114&theme=tokyonight"
   width="48%"
   alt="GitHub Summary Statistics"
 />
+
 <img
-  src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=yumzi114&theme=tokyonight&timeZone=Asia%2FSeoul&animation=load"
+  src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=yumzi114&theme=tokyonight&timeZone=Asia%2FSeoul"
   width="48%"
   alt="Productive Time"
 />
@@ -93,6 +99,23 @@
 ## 04 / GITHUB ACTIVITY
 
 <!-- BEGIN ACTIVITY-GRAPH -->
+
+<div align="center">
+
+<picture>
+  <source
+    media="(max-width: 600px)"
+    srcset="./activity-graph-mobile.svg"
+  />
+  <img
+    src="./activity-graph.svg"
+    width="100%"
+    alt="GitHub Activity Graph"
+  />
+</picture>
+
+</div>
+
 <!-- END ACTIVITY-GRAPH -->
 
 ---
