@@ -1,0 +1,1037 @@
+{
+  "analyzed_repositories": 57,
+  "excluded_repositories": [
+    "f411_c_hal"
+  ],
+  "languages": {
+    "Rust": 5353785,
+    "Makefile": 4433837,
+    "JavaScript": 3455563,
+    "Dart": 336097,
+    "C++": 327641,
+    "CSS": 260255,
+    "Python": 230436,
+    "C": 209995,
+    "Slint": 145554,
+    "Lua": 96822,
+    "CMake": 70792,
+    "HTML": 69593,
+    "Sass": 42286,
+    "Shell": 41028,
+    "Vim Script": 34341,
+    "GLSL": 21904,
+    "DTrace": 10363,
+    "Java": 9132,
+    "SystemVerilog": 8597,
+    "Ruby": 7758,
+    "Vim Snippet": 7741,
+    "SCSS": 7506,
+    "Tcl": 6731,
+    "Swift": 5859,
+    "Kotlin": 5590,
+    "Batchfile": 4882,
+    "TeX": 2587,
+    "TSQL": 2495,
+    "PLpgSQL": 2292,
+    "PowerShell": 2238,
+    "RPC": 1301,
+    "Nix": 1067,
+    "Verilog": 948,
+    "RenderScript": 816,
+    "Linker Script": 623,
+    "Dockerfile": 375,
+    "Objective-C": 114
+  },
+  "breakdown": [
+    {
+      "repository": "apiserver",
+      "language": "Rust",
+      "bytes": 18397,
+      "private": true
+    },
+    {
+      "repository": "apiserver",
+      "language": "HTML",
+      "bytes": 155,
+      "private": true
+    },
+    {
+      "repository": "apiserverp",
+      "language": "Rust",
+      "bytes": 94617,
+      "private": true
+    },
+    {
+      "repository": "apiserverp",
+      "language": "HTML",
+      "bytes": 155,
+      "private": true
+    },
+    {
+      "repository": "app_bin",
+      "language": "Rust",
+      "bytes": 134420,
+      "private": false
+    },
+    {
+      "repository": "app_bin",
+      "language": "Shell",
+      "bytes": 2658,
+      "private": false
+    },
+    {
+      "repository": "baseapi",
+      "language": "JavaScript",
+      "bytes": 1263964,
+      "private": true
+    },
+    {
+      "repository": "baseapi",
+      "language": "Rust",
+      "bytes": 52022,
+      "private": true
+    },
+    {
+      "repository": "baseapi",
+      "language": "Sass",
+      "bytes": 42286,
+      "private": true
+    },
+    {
+      "repository": "baseapi",
+      "language": "HTML",
+      "bytes": 27524,
+      "private": true
+    },
+    {
+      "repository": "baseapi",
+      "language": "CSS",
+      "bytes": 17876,
+      "private": true
+    },
+    {
+      "repository": "baseapi",
+      "language": "SCSS",
+      "bytes": 7506,
+      "private": true
+    },
+    {
+      "repository": "bldc_llporting_rtic",
+      "language": "Rust",
+      "bytes": 3028486,
+      "private": true
+    },
+    {
+      "repository": "bldc_llporting_rtic",
+      "language": "C",
+      "bytes": 89894,
+      "private": true
+    },
+    {
+      "repository": "bldc_llporting_rtic",
+      "language": "Python",
+      "bytes": 5281,
+      "private": true
+    },
+    {
+      "repository": "bldc_llporting_rtic",
+      "language": "RenderScript",
+      "bytes": 743,
+      "private": true
+    },
+    {
+      "repository": "bldc_llporting_rtic",
+      "language": "RPC",
+      "bytes": 98,
+      "private": true
+    },
+    {
+      "repository": "bldc_llporting_rtic",
+      "language": "Linker Script",
+      "bytes": 95,
+      "private": true
+    },
+    {
+      "repository": "ble-timer",
+      "language": "Rust",
+      "bytes": 456,
+      "private": false
+    },
+    {
+      "repository": "brainad",
+      "language": "HTML",
+      "bytes": 14288,
+      "private": true
+    },
+    {
+      "repository": "brainad",
+      "language": "Python",
+      "bytes": 6207,
+      "private": true
+    },
+    {
+      "repository": "brainad",
+      "language": "CSS",
+      "bytes": 792,
+      "private": true
+    },
+    {
+      "repository": "brainad_tax",
+      "language": "Python",
+      "bytes": 115163,
+      "private": true
+    },
+    {
+      "repository": "BrainProject",
+      "language": "Python",
+      "bytes": 48042,
+      "private": true
+    },
+    {
+      "repository": "BrainProject",
+      "language": "TSQL",
+      "bytes": 2495,
+      "private": true
+    },
+    {
+      "repository": "brain_app",
+      "language": "Rust",
+      "bytes": 7349,
+      "private": true
+    },
+    {
+      "repository": "brain_app",
+      "language": "Shell",
+      "bytes": 1496,
+      "private": true
+    },
+    {
+      "repository": "brain_db_migration",
+      "language": "Rust",
+      "bytes": 41195,
+      "private": true
+    },
+    {
+      "repository": "brain_db_migration",
+      "language": "PLpgSQL",
+      "bytes": 2292,
+      "private": true
+    },
+    {
+      "repository": "brain_report",
+      "language": "JavaScript",
+      "bytes": 2422,
+      "private": true
+    },
+    {
+      "repository": "brain_report",
+      "language": "CSS",
+      "bytes": 1739,
+      "private": true
+    },
+    {
+      "repository": "brain_report",
+      "language": "Rust",
+      "bytes": 716,
+      "private": true
+    },
+    {
+      "repository": "brain_report",
+      "language": "HTML",
+      "bytes": 363,
+      "private": true
+    },
+    {
+      "repository": "brain_slint",
+      "language": "Slint",
+      "bytes": 120562,
+      "private": true
+    },
+    {
+      "repository": "brain_slint",
+      "language": "Rust",
+      "bytes": 55522,
+      "private": true
+    },
+    {
+      "repository": "brain_slint",
+      "language": "Shell",
+      "bytes": 724,
+      "private": true
+    },
+    {
+      "repository": "brain_slint",
+      "language": "CMake",
+      "bytes": 402,
+      "private": true
+    },
+    {
+      "repository": "cicdjen",
+      "language": "Rust",
+      "bytes": 45,
+      "private": true
+    },
+    {
+      "repository": "cowcli",
+      "language": "Rust",
+      "bytes": 9734,
+      "private": false
+    },
+    {
+      "repository": "cowgui",
+      "language": "Dart",
+      "bytes": 150274,
+      "private": false
+    },
+    {
+      "repository": "cowgui",
+      "language": "CMake",
+      "bytes": 25329,
+      "private": false
+    },
+    {
+      "repository": "cowgui",
+      "language": "C++",
+      "bytes": 24630,
+      "private": false
+    },
+    {
+      "repository": "cowgui",
+      "language": "Rust",
+      "bytes": 12977,
+      "private": false
+    },
+    {
+      "repository": "cowgui",
+      "language": "GLSL",
+      "bytes": 10952,
+      "private": false
+    },
+    {
+      "repository": "cowgui",
+      "language": "Shell",
+      "bytes": 4225,
+      "private": false
+    },
+    {
+      "repository": "cowgui",
+      "language": "Ruby",
+      "bytes": 3879,
+      "private": false
+    },
+    {
+      "repository": "cowgui",
+      "language": "Batchfile",
+      "bytes": 2441,
+      "private": false
+    },
+    {
+      "repository": "cowgui",
+      "language": "Swift",
+      "bytes": 1960,
+      "private": false
+    },
+    {
+      "repository": "cowgui",
+      "language": "C",
+      "bytes": 1559,
+      "private": false
+    },
+    {
+      "repository": "cowgui",
+      "language": "HTML",
+      "bytes": 1218,
+      "private": false
+    },
+    {
+      "repository": "cowgui",
+      "language": "PowerShell",
+      "bytes": 695,
+      "private": false
+    },
+    {
+      "repository": "cowgui",
+      "language": "Kotlin",
+      "bytes": 120,
+      "private": false
+    },
+    {
+      "repository": "cowgui",
+      "language": "Objective-C",
+      "bytes": 38,
+      "private": false
+    },
+    {
+      "repository": "cowtest",
+      "language": "Dart",
+      "bytes": 150274,
+      "private": true
+    },
+    {
+      "repository": "cowtest",
+      "language": "CMake",
+      "bytes": 25329,
+      "private": true
+    },
+    {
+      "repository": "cowtest",
+      "language": "C++",
+      "bytes": 24630,
+      "private": true
+    },
+    {
+      "repository": "cowtest",
+      "language": "Rust",
+      "bytes": 12977,
+      "private": true
+    },
+    {
+      "repository": "cowtest",
+      "language": "GLSL",
+      "bytes": 10952,
+      "private": true
+    },
+    {
+      "repository": "cowtest",
+      "language": "Shell",
+      "bytes": 4225,
+      "private": true
+    },
+    {
+      "repository": "cowtest",
+      "language": "Ruby",
+      "bytes": 3879,
+      "private": true
+    },
+    {
+      "repository": "cowtest",
+      "language": "Batchfile",
+      "bytes": 2441,
+      "private": true
+    },
+    {
+      "repository": "cowtest",
+      "language": "Swift",
+      "bytes": 1960,
+      "private": true
+    },
+    {
+      "repository": "cowtest",
+      "language": "C",
+      "bytes": 1559,
+      "private": true
+    },
+    {
+      "repository": "cowtest",
+      "language": "HTML",
+      "bytes": 1218,
+      "private": true
+    },
+    {
+      "repository": "cowtest",
+      "language": "PowerShell",
+      "bytes": 695,
+      "private": true
+    },
+    {
+      "repository": "cowtest",
+      "language": "Kotlin",
+      "bytes": 120,
+      "private": true
+    },
+    {
+      "repository": "cowtest",
+      "language": "Objective-C",
+      "bytes": 38,
+      "private": true
+    },
+    {
+      "repository": "DAQ_ras",
+      "language": "Makefile",
+      "bytes": 4429934,
+      "private": true
+    },
+    {
+      "repository": "DAQ_ras",
+      "language": "Rust",
+      "bytes": 1073500,
+      "private": true
+    },
+    {
+      "repository": "DAQ_ras",
+      "language": "C++",
+      "bytes": 254278,
+      "private": true
+    },
+    {
+      "repository": "DAQ_ras",
+      "language": "C",
+      "bytes": 79526,
+      "private": true
+    },
+    {
+      "repository": "DAQ_ras",
+      "language": "Python",
+      "bytes": 12608,
+      "private": true
+    },
+    {
+      "repository": "DAQ_ras",
+      "language": "Shell",
+      "bytes": 10519,
+      "private": true
+    },
+    {
+      "repository": "DAQ_ras",
+      "language": "DTrace",
+      "bytes": 10363,
+      "private": true
+    },
+    {
+      "repository": "DAQ_ras",
+      "language": "RenderScript",
+      "bytes": 73,
+      "private": true
+    },
+    {
+      "repository": "embassy_serial_dummy",
+      "language": "Rust",
+      "bytes": 7788,
+      "private": false
+    },
+    {
+      "repository": "eom-db-manager",
+      "language": "Rust",
+      "bytes": 1106,
+      "private": true
+    },
+    {
+      "repository": "eomi-weact-async",
+      "language": "Rust",
+      "bytes": 29993,
+      "private": false
+    },
+    {
+      "repository": "eomi-weact-async",
+      "language": "RPC",
+      "bytes": 340,
+      "private": false
+    },
+    {
+      "repository": "eomi-weact-async",
+      "language": "Shell",
+      "bytes": 97,
+      "private": false
+    },
+    {
+      "repository": "eomi_android",
+      "language": "Dart",
+      "bytes": 35549,
+      "private": true
+    },
+    {
+      "repository": "eomi_android",
+      "language": "C++",
+      "bytes": 24103,
+      "private": true
+    },
+    {
+      "repository": "eomi_android",
+      "language": "CMake",
+      "bytes": 19732,
+      "private": true
+    },
+    {
+      "repository": "eomi_android",
+      "language": "Swift",
+      "bytes": 1939,
+      "private": true
+    },
+    {
+      "repository": "eomi_android",
+      "language": "C",
+      "bytes": 1425,
+      "private": true
+    },
+    {
+      "repository": "eomi_android",
+      "language": "HTML",
+      "bytes": 1222,
+      "private": true
+    },
+    {
+      "repository": "eomi_android",
+      "language": "Kotlin",
+      "bytes": 125,
+      "private": true
+    },
+    {
+      "repository": "eomi_android",
+      "language": "Objective-C",
+      "bytes": 38,
+      "private": true
+    },
+    {
+      "repository": "eomi_android-fail-",
+      "language": "Rust",
+      "bytes": 33477,
+      "private": true
+    },
+    {
+      "repository": "eomi_android-fail-",
+      "language": "Java",
+      "bytes": 9132,
+      "private": true
+    },
+    {
+      "repository": "eomi_gps",
+      "language": "Rust",
+      "bytes": 43698,
+      "private": false
+    },
+    {
+      "repository": "eomi_gps",
+      "language": "Shell",
+      "bytes": 1167,
+      "private": false
+    },
+    {
+      "repository": "eomi_gps",
+      "language": "RPC",
+      "bytes": 222,
+      "private": false
+    },
+    {
+      "repository": "eomi_lux",
+      "language": "Rust",
+      "bytes": 12707,
+      "private": false
+    },
+    {
+      "repository": "eomi_nrf24_reader",
+      "language": "Rust",
+      "bytes": 11601,
+      "private": false
+    },
+    {
+      "repository": "eomi_nrf24_reader",
+      "language": "RPC",
+      "bytes": 100,
+      "private": false
+    },
+    {
+      "repository": "eomi_nrf24_sender",
+      "language": "Rust",
+      "bytes": 7441,
+      "private": false
+    },
+    {
+      "repository": "eomi_nrf24_sender",
+      "language": "RPC",
+      "bytes": 100,
+      "private": false
+    },
+    {
+      "repository": "eomi_serial_tester",
+      "language": "Rust",
+      "bytes": 255,
+      "private": false
+    },
+    {
+      "repository": "eomi_weact",
+      "language": "Rust",
+      "bytes": 13014,
+      "private": false
+    },
+    {
+      "repository": "eomi_weact",
+      "language": "Shell",
+      "bytes": 1167,
+      "private": false
+    },
+    {
+      "repository": "eomi_weact",
+      "language": "RPC",
+      "bytes": 340,
+      "private": false
+    },
+    {
+      "repository": "eom_h757",
+      "language": "Rust",
+      "bytes": 28797,
+      "private": false
+    },
+    {
+      "repository": "eom_h757",
+      "language": "Shell",
+      "bytes": 12988,
+      "private": false
+    },
+    {
+      "repository": "eom_h757",
+      "language": "Slint",
+      "bytes": 283,
+      "private": false
+    },
+    {
+      "repository": "eom_h757",
+      "language": "Linker Script",
+      "bytes": 252,
+      "private": false
+    },
+    {
+      "repository": "eom_h757",
+      "language": "RPC",
+      "bytes": 101,
+      "private": false
+    },
+    {
+      "repository": "esptimerserver",
+      "language": "Rust",
+      "bytes": 18240,
+      "private": false
+    },
+    {
+      "repository": "esp_dummy_serial",
+      "language": "Rust",
+      "bytes": 8857,
+      "private": false
+    },
+    {
+      "repository": "fpga_cli_template",
+      "language": "SystemVerilog",
+      "bytes": 8597,
+      "private": false
+    },
+    {
+      "repository": "fpga_cli_template",
+      "language": "Tcl",
+      "bytes": 6731,
+      "private": false
+    },
+    {
+      "repository": "fpga_cli_template",
+      "language": "Makefile",
+      "bytes": 3903,
+      "private": false
+    },
+    {
+      "repository": "fpga_cli_template",
+      "language": "Verilog",
+      "bytes": 948,
+      "private": false
+    },
+    {
+      "repository": "led_esp",
+      "language": "Rust",
+      "bytes": 54051,
+      "private": false
+    },
+    {
+      "repository": "lighttester",
+      "language": "Rust",
+      "bytes": 23008,
+      "private": false
+    },
+    {
+      "repository": "nodeserver",
+      "language": "JavaScript",
+      "bytes": 88732,
+      "private": true
+    },
+    {
+      "repository": "nodeserver",
+      "language": "CSS",
+      "bytes": 28922,
+      "private": true
+    },
+    {
+      "repository": "nodeserver",
+      "language": "HTML",
+      "bytes": 3576,
+      "private": true
+    },
+    {
+      "repository": "nvim-config",
+      "language": "Lua",
+      "bytes": 85734,
+      "private": false
+    },
+    {
+      "repository": "nvim-config",
+      "language": "Vim Script",
+      "bytes": 34341,
+      "private": false
+    },
+    {
+      "repository": "nvim-config",
+      "language": "Vim Snippet",
+      "bytes": 7741,
+      "private": false
+    },
+    {
+      "repository": "nvim-config",
+      "language": "TeX",
+      "bytes": 2587,
+      "private": false
+    },
+    {
+      "repository": "nvim_config",
+      "language": "Lua",
+      "bytes": 11088,
+      "private": false
+    },
+    {
+      "repository": "pefgui",
+      "language": "Rust",
+      "bytes": 122368,
+      "private": false
+    },
+    {
+      "repository": "react-admin-dashboard",
+      "language": "JavaScript",
+      "bytes": 66199,
+      "private": false
+    },
+    {
+      "repository": "react-admin-dashboard",
+      "language": "HTML",
+      "bytes": 361,
+      "private": false
+    },
+    {
+      "repository": "react-admin-dashboard",
+      "language": "CSS",
+      "bytes": 59,
+      "private": false
+    },
+    {
+      "repository": "ReatITYumhouse",
+      "language": "JavaScript",
+      "bytes": 1923271,
+      "private": true
+    },
+    {
+      "repository": "ReatITYumhouse",
+      "language": "CSS",
+      "bytes": 121563,
+      "private": true
+    },
+    {
+      "repository": "ReatITYumhouse",
+      "language": "HTML",
+      "bytes": 1879,
+      "private": true
+    },
+    {
+      "repository": "rnd_master",
+      "language": "Rust",
+      "bytes": 24377,
+      "private": false
+    },
+    {
+      "repository": "rnd_slave",
+      "language": "Rust",
+      "bytes": 9804,
+      "private": false
+    },
+    {
+      "repository": "slint_app",
+      "language": "Slint",
+      "bytes": 14590,
+      "private": false
+    },
+    {
+      "repository": "slint_app",
+      "language": "Rust",
+      "bytes": 3476,
+      "private": false
+    },
+    {
+      "repository": "space_apps",
+      "language": "Rust",
+      "bytes": 111424,
+      "private": false
+    },
+    {
+      "repository": "stm32f411_bare_metal",
+      "language": "C",
+      "bytes": 36032,
+      "private": false
+    },
+    {
+      "repository": "STM32H743VIT_EMBASSY_GPS-",
+      "language": "Rust",
+      "bytes": 27251,
+      "private": false
+    },
+    {
+      "repository": "STM32H743VIT_EMBASSY_GPS-",
+      "language": "Linker Script",
+      "bytes": 276,
+      "private": false
+    },
+    {
+      "repository": "SysAuto",
+      "language": "Python",
+      "bytes": 38248,
+      "private": false
+    },
+    {
+      "repository": "test_tauri",
+      "language": "JavaScript",
+      "bytes": 11803,
+      "private": false
+    },
+    {
+      "repository": "test_tauri",
+      "language": "Rust",
+      "bytes": 7601,
+      "private": false
+    },
+    {
+      "repository": "test_tauri",
+      "language": "Kotlin",
+      "bytes": 5225,
+      "private": false
+    },
+    {
+      "repository": "test_tauri",
+      "language": "CSS",
+      "bytes": 1739,
+      "private": false
+    },
+    {
+      "repository": "test_tauri",
+      "language": "HTML",
+      "bytes": 639,
+      "private": false
+    },
+    {
+      "repository": "uhfapp",
+      "language": "Rust",
+      "bytes": 6849,
+      "private": false
+    },
+    {
+      "repository": "yum-android",
+      "language": "Slint",
+      "bytes": 10119,
+      "private": true
+    },
+    {
+      "repository": "yum-android",
+      "language": "Rust",
+      "bytes": 2256,
+      "private": true
+    },
+    {
+      "repository": "yumcar",
+      "language": "Rust",
+      "bytes": 17336,
+      "private": false
+    },
+    {
+      "repository": "yumD",
+      "language": "Rust",
+      "bytes": 51501,
+      "private": true
+    },
+    {
+      "repository": "yumD",
+      "language": "Shell",
+      "bytes": 272,
+      "private": true
+    },
+    {
+      "repository": "yumhouse",
+      "language": "JavaScript",
+      "bytes": 97971,
+      "private": true
+    },
+    {
+      "repository": "yumhouse",
+      "language": "CSS",
+      "bytes": 87565,
+      "private": true
+    },
+    {
+      "repository": "yumhouse",
+      "language": "HTML",
+      "bytes": 7300,
+      "private": true
+    },
+    {
+      "repository": "yumhouse",
+      "language": "Python",
+      "bytes": 4887,
+      "private": true
+    },
+    {
+      "repository": "yumhouse",
+      "language": "Dockerfile",
+      "bytes": 375,
+      "private": true
+    },
+    {
+      "repository": "yumW",
+      "language": "Rust",
+      "bytes": 126775,
+      "private": true
+    },
+    {
+      "repository": "yumW",
+      "language": "HTML",
+      "bytes": 4788,
+      "private": true
+    },
+    {
+      "repository": "yumW",
+      "language": "JavaScript",
+      "bytes": 601,
+      "private": true
+    },
+    {
+      "repository": "yumW",
+      "language": "Shell",
+      "bytes": 414,
+      "private": true
+    },
+    {
+      "repository": "yumwasm",
+      "language": "Rust",
+      "bytes": 6321,
+      "private": false
+    },
+    {
+      "repository": "yumwasm",
+      "language": "HTML",
+      "bytes": 4907,
+      "private": false
+    },
+    {
+      "repository": "yumwasm",
+      "language": "Shell",
+      "bytes": 1076,
+      "private": false
+    },
+    {
+      "repository": "yumwasm",
+      "language": "Nix",
+      "bytes": 1067,
+      "private": false
+    },
+    {
+      "repository": "yumwasm",
+      "language": "PowerShell",
+      "bytes": 848,
+      "private": false
+    },
+    {
+      "repository": "yumwasm",
+      "language": "JavaScript",
+      "bytes": 600,
+      "private": false
+    }
+  ]
+}
