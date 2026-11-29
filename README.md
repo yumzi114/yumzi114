@@ -1,7 +1,11 @@
 
 <div align="center">
 
-<img src="./assets/space-hero.svg" width="100%" alt="CloudEOM - Dark Space Engineering"/>
+<img
+  src="./assets/space-hero.svg"
+  width="100%"
+  alt="CloudEOM - Dark Space Engineering"
+/>
 
 <br/>
 
@@ -20,7 +24,11 @@
 
 <div align="center">
 
-<img src="./assets/engineering-panel.svg" width="100%" alt="Engineering Systems"/>
+<img
+  src="./assets/engineering-panel.svg"
+  width="100%"
+  alt="Engineering Systems"
+/>
 
 </div>
 
@@ -30,12 +38,12 @@
 
 <div align="center">
 
-### ALL REPOSITORY LANGUAGES
+### REPOSITORY LANGUAGE ICONS
 
 <img
-  src="./metrics/all-languages.svg"
+  src="./metrics/all-languages.png"
   width="98%"
-  alt="All Repository Languages"
+  alt="Repository Language Icons"
 />
 
 <br/>
@@ -47,6 +55,7 @@
   width="49%"
   alt="Languages by Commit"
 />
+
 <img
   src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=yumzi114&theme=tokyonight"
   width="49%"
@@ -94,6 +103,7 @@
   width="59%"
   alt="GitHub Statistics"
 />
+
 <img
   src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=yumzi114&theme=tokyonight&timeZone=Asia%2FSeoul"
   width="39%"
