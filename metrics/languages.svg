@@ -21,14 +21,14 @@
                         <rect x="0" y="0" width="460" height="8" fill="white" rx="5"/>
                     </mask>
                     <rect mask="url(#languages-bar)" x="0" y="0" width="0" height="8" fill="#d1d5da"/>
-                    <rect mask="url(#languages-bar)" x="0" y="0" width="387.08730082563983" height="8" fill="#555555"/>
-                    <rect mask="url(#languages-bar)" x="387.08730082563983" y="0" width="30.414793055422045" height="8" fill="#dea584"/>
-                    <rect mask="url(#languages-bar)" x="417.50209388106185" y="0" width="24.23102590031135" height="8" fill="#f1e05a"/>
-                    <rect mask="url(#languages-bar)" x="441.73311978137326" y="0" width="11.383648697027132" height="8" fill="#6E4C13"/>
-                    <rect mask="url(#languages-bar)" x="453.1167684784004" y="0" width="2.402803331839526" height="8" fill="#00B4AB"/>
-                    <rect mask="url(#languages-bar)" x="455.5195718102399" y="0" width="1.8601767219919174" height="8" fill="#663399"/>
-                    <rect mask="url(#languages-bar)" x="457.3797485322318" y="0" width="1.557282106558346" height="8" fill="#3572A5"/>
-                    <rect mask="url(#languages-bar)" x="458.93703063879013" y="0" width="1.0629693612098887" height="8" fill="#DA3434"/>
+                    <rect mask="url(#languages-bar)" x="0" y="0" width="384.10432346495304" height="8" fill="#555555"/>
+                    <rect mask="url(#languages-bar)" x="384.10432346495304" y="0" width="30.18041016835554" height="8" fill="#dea584"/>
+                    <rect mask="url(#languages-bar)" x="414.2847336333086" y="0" width="24.044296442815146" height="8" fill="#f1e05a"/>
+                    <rect mask="url(#languages-bar)" x="438.32903007612373" y="0" width="11.295923870423898" height="8" fill="#6E4C13"/>
+                    <rect mask="url(#languages-bar)" x="449.62495394654763" y="0" width="2.384286816506236" height="8" fill="#00B4AB"/>
+                    <rect mask="url(#languages-bar)" x="452.00924076305387" y="0" width="1.8458418031331925" height="8" fill="#663399"/>
+                    <rect mask="url(#languages-bar)" x="453.85508256618704" y="0" width="1.5452813582564568" height="8" fill="#3572A5"/>
+                    <rect mask="url(#languages-bar)" x="455.4003639244435" y="0" width="4.599636075556501" height="8" fill="#ededed"/>
                 </svg>
                 <div class="row fill-width">
                     <section>
@@ -41,7 +41,7 @@
                             </div>
                             <small>
                                 <div>54.1 MB</div>
-                                <div>84.15%</div>
+                                <div>83.5%</div>
                             </small>
                         </div>
                         <div class="field language details">
@@ -53,7 +53,7 @@
                             </div>
                             <small>
                                 <div>3.39 MB</div>
-                                <div>5.27%</div>
+                                <div>5.23%</div>
                             </small>
                         </div>
                         <div class="field language details">
@@ -91,7 +91,7 @@
                             </div>
                             <small>
                                 <div>4.25 MB</div>
-                                <div>6.61%</div>
+                                <div>6.56%</div>
                             </small>
                         </div>
                         <div class="field language details">
@@ -103,7 +103,7 @@
                             </div>
                             <small>
                                 <div>1.59 MB</div>
-                                <div>2.47%</div>
+                                <div>2.46%</div>
                             </small>
                         </div>
                         <div class="field language details">
@@ -121,13 +121,13 @@
                         <div class="field language details">
                             <div class="field">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
-                                    <path fill="#DA3434" fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"/>
+                                    <path fill="#ededed" fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"/>
                                 </svg>
-                                CMake
+                                Other
                             </div>
                             <small>
-                                <div>148 kB</div>
-                                <div>0.23%</div>
+                                <div>648 kB</div>
+                                <div>1%</div>
                             </small>
                         </div>
                     </section>
