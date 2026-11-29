@@ -41,11 +41,17 @@
 
 <br/>
 
-### RECENTLY USED LANGUAGES
 
-<img src="./metrics/recent-languages.svg" width="98%" alt="Recently Used Languages"/>
+<h3>AUTHORED CODE LANGUAGES</h3>
 
+<div align="center">
+  <img
+    src="./metrics/recent-languages.svg"
+    width="98%"
+    alt="Languages from Authored Commits"
+  />
 </div>
+
 
 ---
 
