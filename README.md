@@ -1,47 +1,46 @@
-<!-- CloudEOM / GitHub profile README -->
+<!-- CloudEOM | Dark Space Engineering GitHub Profile -->
 <div align="center">
-
-<a href="https://www.cloudeom.com/"><img src="./assets/hero.svg" width="100%" alt="CloudEOM - Software for engineering systems" /></a>
-
-<br />
-
-[**Website**](https://www.cloudeom.com/) &nbsp;·&nbsp; [**R&D**](https://rnd.cloudeom.com/) &nbsp;·&nbsp; [**Repositories**](https://github.com/yumzi114?tab=repositories)
-
+  <a href="https://www.cloudeom.com/">
+    <img src="./assets/space-hero.svg" width="100%" alt="CloudEOM — yumzi114 — Software for engineering systems" />
+  </a>
+  <br />
+  <a href="https://www.cloudeom.com/"><img src="https://img.shields.io/badge/WEBSITE-CLOUDEOM.COM-0b1b30?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=31c7ff" alt="CloudEOM website" /></a>
+  <a href="https://github.com/yumzi114"><img src="https://img.shields.io/badge/GITHUB-YUMZI114-0b1b30?style=for-the-badge&amp;logo=github&amp;logoColor=31c7ff" alt="GitHub profile" /></a>
 </div>
 
 <br />
 
-### `01 / ENGINEERING`
+### `01 / ENGINEERING DOMAINS`
 
-Software, embedded hardware, communication, and data as one engineering workflow.
+<img src="./assets/engineering-panel.svg" width="100%" alt="Embedded, FPGA, Systems, DAQ, Data" />
 
-<img src="./assets/engineering-stack.svg" width="100%" alt="Device to Communication to Application to Services to Data" />
+<br />
 
 ### `02 / TECHNOLOGY`
 
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=rust,c,cpp,python,linux,arch,git,docker,postgres,raspberrypi&theme=dark" alt="Technology stack: Rust, C, C++, Python, Linux, Arch, Git, Docker, PostgreSQL, Raspberry Pi" />
-</p>
-
-`Embedded Rust` &nbsp; `STM32` &nbsp; `FPGA / RTL` &nbsp; `Linux` &nbsp; `Device Protocols` &nbsp; `DAQ` &nbsp; `Monitoring`
-
-### `03 / OPEN SOURCE`
-
-| Project | Focus | Stack |
-|:--|:--|:--|
-| [**eomi_gps**](https://github.com/yumzi114/eomi_gps) | GPS / LTE sensor module | Rust · RTIC |
-| [**cowcli**](https://github.com/yumzi114/cowcli) | CLI tooling | Rust |
-| [**uhfapp**](https://github.com/yumzi114/uhfapp) | UHF application | Rust |
-| [**pefgui**](https://github.com/yumzi114/pefgui) | Board control UI | Rust |
-| [**SysAuto**](https://github.com/yumzi114/SysAuto) | System automation | Python |
-
-### `04 / DEVELOPMENT ACTIVITY`
-
 <div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=yumzi114&bg_color=0b1526&color=9bbad6&line=42baff&point=74d4ff&area=true&area_color=164669&hide_border=true" width="100%" alt="GitHub activity graph" />
+  <img src="https://skillicons.dev/icons?i=rust,c,cpp,python,linux,arch,docker,git,postgres,raspberrypi&amp;theme=dark" alt="Rust, C, C++, Python, Linux, Arch Linux, Docker, Git, PostgreSQL, Raspberry Pi" />
+  <br /><br />
+  <img src="https://img.shields.io/badge/FPGA-RTL%20%2F%20Verilog-0c2540?style=flat-square&amp;labelColor=12344f&amp;color=15557b" alt="FPGA RTL Verilog" />
+  <img src="https://img.shields.io/badge/Embedded-STM32%20%2F%20RTIC-0c2540?style=flat-square&amp;labelColor=12344f&amp;color=15557b" alt="Embedded STM32 RTIC" />
+  <img src="https://img.shields.io/badge/Protocols-UART%20%2F%20SPI%20%2F%20CAN-0c2540?style=flat-square&amp;labelColor=12344f&amp;color=15557b" alt="UART SPI CAN" />
+  <img src="https://img.shields.io/badge/Data-DAQ%20%2F%20Time%20Series-0c2540?style=flat-square&amp;labelColor=12344f&amp;color=15557b" alt="DAQ Time Series" />
 </div>
 
-### `05 / CONTRIBUTION FLOW`
+<br />
+
+### `03 / GITHUB TELEMETRY`
+
+<div align="center">
+  <img height="170" src="https://github-readme-stats.vercel.app/api?username=yumzi114&amp;show_icons=true&amp;hide_border=true&amp;bg_color=0b1729&amp;title_color=41c8ff&amp;text_color=c2d8ed&amp;icon_color=31bfff&amp;rank_icon=github" alt="Live GitHub statistics" />
+  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=yumzi114&amp;layout=compact&amp;hide_border=true&amp;bg_color=0b1729&amp;title_color=41c8ff&amp;text_color=c2d8ed&amp;langs_count=8" alt="Top repository languages" />
+  <br />
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=yumzi114&amp;bg_color=0b1729&amp;color=9ac1de&amp;line=34c3ff&amp;point=8ee9ff&amp;area=true&amp;area_color=165078&amp;hide_border=true" width="100%" alt="GitHub contribution activity graph" />
+</div>
+
+<br />
+
+### `04 / CONTRIBUTION FLOW`
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/yumzi114/yumzi114/output/github-contribution-grid-snake-dark.svg" width="100%" alt="GitHub contribution snake animation" />
@@ -50,5 +49,7 @@ Software, embedded hardware, communication, and data as one engineering workflow
 ---
 
 <div align="center">
-  <sub><strong>CLOUDEOM</strong> · ENGINEERING SOFTWARE AND SYSTEMS · <a href="https://www.cloudeom.com/">cloudeom.com</a></sub>
+  <a href="https://www.cloudeom.com/"><strong>CLOUDEOM</strong></a> &nbsp; / &nbsp; ENGINEERING SOFTWARE &amp; SYSTEMS
+  <br />
+  <sub>EMBEDDED · FPGA · RUST · LINUX · DATA</sub>
 </div>
