@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 실제 GitHub 언어 분석
+      # 1. Source Code Analysis
       - name: Source Code Languages
         uses: lowlighter/metrics@master
         with:
@@ -29,11 +29,28 @@ jobs:
           plugin_languages: yes
           plugin_languages_indepth: yes
           plugin_languages_details: lines, bytes-size
-          plugin_languages_limit: 12
+          plugin_languages_limit: 8
           plugin_languages_analysis_timeout: 30
           config_timezone: Asia/Seoul
 
-      # 사용자가 Star를 누른 저장소의 Topics
+      # 2. Recently Used Languages
+      - name: Recently Used Languages
+        uses: lowlighter/metrics@master
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: yumzi114
+          filename: metrics/recent-languages.svg
+          base: ""
+          plugin_languages: yes
+          plugin_languages_indepth: yes
+          plugin_languages_sections: recently-used
+          plugin_languages_details: bytes-size, percentage
+          plugin_languages_limit: 8
+          plugin_languages_recent_load: 400
+          plugin_languages_recent_days: 30
+          config_timezone: Asia/Seoul
+
+      # 3. Starred Topics
       - name: Starred Topics
         uses: lowlighter/metrics@master
         with:
@@ -45,7 +62,18 @@ jobs:
           plugin_topics_mode: icons
           plugin_topics_limit: 0
 
-      # 실제 GitHub 팔로워
+      # 4. Recently Starred Repositories
+      - name: Recently Starred
+        uses: lowlighter/metrics@master
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: yumzi114
+          filename: metrics/recent-stars.svg
+          base: ""
+          plugin_stars: yes
+          plugin_stars_limit: 6
+
+      # 5. Followers
       - name: GitHub Followers
         uses: lowlighter/metrics@master
         with:
@@ -57,7 +85,7 @@ jobs:
           plugin_people_types: followers
           plugin_people_limit: 40
 
-      # 프로필 저장소 기여자
+      # 6. Repository Contributors
       - name: Repository Contributors
         uses: lowlighter/metrics@master
         with:
