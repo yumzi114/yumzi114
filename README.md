@@ -1,11 +1,7 @@
 
 <div align="center">
 
-<img
-  src="./assets/space-hero.svg"
-  width="100%"
-  alt="CloudEOM - Dark Space Engineering"
-/>
+<img src="./assets/space-hero.svg" width="100%" alt="CloudEOM - Dark Space Engineering"/>
 
 <br/>
 
@@ -24,11 +20,7 @@
 
 <div align="center">
 
-<img
-  src="./assets/engineering-panel.svg"
-  width="100%"
-  alt="Engineering Systems"
-/>
+<img src="./assets/engineering-panel.svg" width="100%" alt="Engineering Systems"/>
 
 </div>
 
@@ -37,6 +29,18 @@
 ## 02 / CODE ANALYTICS
 
 <div align="center">
+
+### ALL REPOSITORY LANGUAGES
+
+<img
+  src="./metrics/all-languages.svg"
+  width="98%"
+  alt="All Repository Languages"
+/>
+
+<br/>
+
+### LANGUAGE DISTRIBUTION
 
 <img
   src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=yumzi114&theme=tokyonight"
