@@ -117,16 +117,10 @@
 </div>
 
 <!-- BEGIN ACTIVITY-GRAPH -->
-
-<div align="center">
-
 <picture>
-  <source media="(max-width: 600px)" srcset="./activity-graph-mobile.svg"/>
-  <img src="./activity-graph.svg" width="100%" alt="GitHub Activity Graph"/>
+  <source media="(max-width: 767px)" srcset="activity-graph-mobile.svg">
+  <img src="activity-graph.svg" alt="Activity Graph" width="100%">
 </picture>
-
-</div>
-
 <!-- END ACTIVITY-GRAPH -->
 
 <div align="center">
