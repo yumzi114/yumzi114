@@ -6,7 +6,13 @@
     <a href="https://github.com/yumzi114"><img src="https://img.shields.io/badge/GITHUB-yumzi114-07182c?style=for-the-badge&logo=github&logoColor=36c8ff" alt="GitHub" /></a>
   </p>
 </div>
+## GitHub Activity
 
+![Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=yumzi114&theme=tokyo-night)
+
+### GitHub Stats
+
+![GitHub Stats](https://github-readme-stats.vercel.app/api?username=yumzi114&show_icons=true&theme=tokyonight)
 ### `01 / ENGINEERING`
 
 <img src="./assets/engineering-panel.svg" width="100%" alt="Embedded, FPGA, Systems, DAQ, Data" />
@@ -51,10 +57,4 @@
 <div align="center">
   <a href="https://www.cloudeom.com/"><strong>CLOUDEOM</strong></a> · SOFTWARE FOR ENGINEERING SYSTEMS
 </div>
-### GitHub Activity
 
-![Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=yumzi114&theme=github-compact)
-
-### GitHub Stats
-
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=yumzi114&show_icons=true&theme=tokyonight)
