@@ -1,0 +1,100 @@
+
+name: CloudEOM Language Audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Analyze all repository languages
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.METRICS_TOKEN }}
+          script: |
+            const owner = "yumzi114";
+
+            const repos = await github.paginate(
+              github.rest.repos.listForAuthenticatedUser,
+              {affiliation: "owner", per_page: 100}
+            );
+
+            const results = [];
+            const totals = {};
+            let failures = 0;
+
+            for (const repo of repos) {
+              if (repo.owner.login.toLowerCase() !== owner.toLowerCase()) {
+                continue;
+              }
+
+              try {
+                const {data: languages} =
+                  await github.rest.repos.listLanguages({
+                    owner,
+                    repo: repo.name
+                  });
+
+                for (const [lang, bytes] of Object.entries(languages)) {
+                  totals[lang] = (totals[lang] || 0) + bytes;
+                }
+
+                results.push({
+                  repo: repo.name,
+                  private: repo.private,
+                  fork: repo.fork,
+                  c: languages.C || 0,
+                  rust: languages.Rust || 0,
+                  languages
+                });
+              } catch (error) {
+                failures++;
+                core.warning(`${repo.name}: ${error.message}`);
+              }
+            }
+
+            results.sort((a, b) => b.c - a.c);
+
+            const mb = n => (n / 1024 / 1024).toFixed(2);
+
+            let report = "# CloudEOM Language Audit\n\n";
+
+            report += `Repositories analyzed: ${results.length}\n\n`;
+            report += `Failed repositories: ${failures}\n\n`;
+
+            report += "## Total Languages\n\n";
+            report += "| Language | MiB |\n|---|---:|\n";
+
+            for (const [lang, bytes] of Object.entries(totals)
+              .sort((a,b) => b[1] - a[1])) {
+              report += `| ${lang} | ${mb(bytes)} |\n`;
+            }
+
+            report += "\n## C Source Breakdown\n\n";
+            report += "| Repository | C (MiB) | Rust (MiB) | Fork | Private |\n";
+            report += "|---|---:|---:|---|---|\n";
+
+            for (const r of results.filter(r => r.c > 0)) {
+              report += `| ${r.repo} | ${mb(r.c)} | ${mb(r.rust)} | ${r.fork} | ${r.private} |\n`;
+            }
+
+            report += "\n## Important\n\n";
+            report += "These are GitHub Linguist byte counts, not authored LOC.\n";
+
+            await core.summary.addRaw(report).write();
+
+            require("fs").writeFileSync(
+              "language-audit.json",
+              JSON.stringify({totals, results}, null, 2)
+            );
+
+      - name: Upload audit data
+        uses: actions/upload-artifact@v4
+        with:
+          name: language-audit
+          path: language-audit.json
