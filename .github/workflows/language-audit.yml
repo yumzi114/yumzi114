@@ -19,22 +19,44 @@ jobs:
     timeout-minutes: 20
 
     steps:
-      - name: Checkout
+      # ==========================================
+      # 01. Checkout
+      # ==========================================
+      - name: Checkout Repository
         uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
 
+      # ==========================================
+      # 02. GitHub Language Analysis
+      # - f411_c_hal 저장소 제외
+      # - Makefile 언어 제외
+      # ==========================================
       - name: Collect Repository Languages
         uses: actions/github-script@v8
         env:
           INCLUDE_PRIVATE: "true"
-          EXCLUDED_REPOSITORY: f411_c_hal
+          EXCLUDED_REPOSITORY: "f411_c_hal"
+          EXCLUDED_LANGUAGES: "Makefile"
         with:
           github-token: ${{ secrets.METRICS_TOKEN }}
           script: |
             const fs = require("fs");
+
             const owner = "yumzi114";
+
+            const excludedRepo =
+              process.env.EXCLUDED_REPOSITORY;
+
+            const excludedLanguages = new Set(
+              process.env.EXCLUDED_LANGUAGES
+                .split(",")
+                .map(s => s.trim().toLowerCase())
+            );
+
+            const includePrivate =
+              process.env.INCLUDE_PRIVATE === "true";
 
             const repos = await github.paginate(
               github.rest.repos.listForAuthenticatedUser,
@@ -49,29 +71,53 @@ jobs:
             let failures = 0;
 
             for (const repo of repos) {
-              if (repo.owner.login.toLowerCase() !== owner) continue;
-              if (repo.name === process.env.EXCLUDED_REPOSITORY) continue;
-              if (process.env.INCLUDE_PRIVATE !== "true" && repo.private) continue;
+
+              if (repo.owner.login.toLowerCase() !== owner) {
+                continue;
+              }
+
+              // 저장소 제외
+              if (repo.name === excludedRepo) {
+                continue;
+              }
+
+              if (!includePrivate && repo.private) {
+                continue;
+              }
 
               try {
-                const { data } = await github.rest.repos.listLanguages({
-                  owner,
-                  repo: repo.name
-                });
+                const { data } =
+                  await github.rest.repos.listLanguages({
+                    owner,
+                    repo: repo.name
+                  });
 
                 count++;
 
                 for (const [language, bytes] of Object.entries(data)) {
-                  totals[language] = (totals[language] || 0) + bytes;
+
+                  // Makefile 등 지정 언어 제외
+                  if (excludedLanguages.has(language.toLowerCase())) {
+                    continue;
+                  }
+
+                  totals[language] =
+                    (totals[language] || 0) + bytes;
                 }
+
               } catch (error) {
                 failures++;
-                core.warning(`${repo.name}: ${error.message}`);
+
+                core.warning(
+                  `${repo.name}: ${error.message}`
+                );
               }
             }
 
             if (failures > 0) {
-              core.setFailed(`${failures} repositories failed`);
+              core.setFailed(
+                `${failures} repositories failed`
+              );
               return;
             }
 
@@ -84,25 +130,50 @@ jobs:
               return;
             }
 
-            fs.mkdirSync("metrics", { recursive: true });
+            fs.mkdirSync("metrics", {
+              recursive: true
+            });
 
             fs.writeFileSync(
               "languages-input.json",
               JSON.stringify({
                 repositories: count,
+                excluded_repository: excludedRepo,
+                excluded_languages: [...excludedLanguages],
                 languages
-              })
+              }, null, 2)
             );
 
-            await core.summary
-              .addRaw(`# Languages\n\n${count} repositories / ${languages.length} languages`)
-              .write();
+            let summary = "# CloudEOM Language Audit\n\n";
 
+            summary += `Repositories: ${count}\n\n`;
+            summary += `Languages: ${languages.length}\n\n`;
+            summary += `Excluded repository: ${excludedRepo}\n\n`;
+            summary += `Excluded languages: ${[...excludedLanguages].join(", ")}\n\n`;
+
+            summary += "| Language | Size (KiB) |\n";
+            summary += "|---|---:|\n";
+
+            for (const [language, bytes] of languages) {
+              summary +=
+                `| ${language} | ${(bytes / 1024).toFixed(2)} |\n`;
+            }
+
+            await core.summary.addRaw(summary).write();
+
+      # ==========================================
+      # 03. Install Image Libraries
+      # ==========================================
       - name: Install Image Generator
         run: |
           python -m pip install --user pillow cairosvg
 
-      - name: Generate Circular Language Icons
+      # ==========================================
+      # 04. Generate Language Icons
+      # 기존 언어 로고 자동 사용
+      # 퍼센트 표시 없음
+      # ==========================================
+      - name: Generate Language Icons
         shell: bash
         run: |
           python - <<'PY'
@@ -115,10 +186,21 @@ jobs:
           from PIL import Image, ImageDraw, ImageFont
           import cairosvg
 
-          data = json.loads(Path("languages-input.json").read_text())
-          languages = [name for name, _ in data["languages"]]
+          # --------------------------------------
+          # Load Language Statistics
+          # --------------------------------------
+          data = json.loads(
+              Path("languages-input.json").read_text()
+          )
 
-          # GitHub 언어 이름 -> Devicon 이름
+          languages = [
+              name for name, _ in data["languages"]
+          ]
+
+          # --------------------------------------
+          # GitHub Language -> Devicon Mapping
+          # 다른 기술의 로고로 임의 대체하지 않음
+          # --------------------------------------
           aliases = {
               "C++": "cplusplus",
               "C#": "csharp",
@@ -126,17 +208,11 @@ jobs:
               "TypeScript": "typescript",
               "Shell": "bash",
               "Vim Script": "vim",
-              "Vim Snippet": "vim",
               "Objective-C": "objectivec",
+              "Dockerfile": "docker",
+              "SCSS": "sass",
               "PLpgSQL": "postgresql",
               "TSQL": "microsoftsqlserver",
-              "Dockerfile": "docker",
-              "Makefile": "cmake",
-              "GLSL": "opengl",
-              "SCSS": "sass",
-              "SystemVerilog": "verilog",
-              "ARM Assembly": "assembly",
-              "Batchfile": "windows11",
           }
 
           manifest_url = (
@@ -144,93 +220,141 @@ jobs:
               "devicons/devicon/master/devicon.json"
           )
 
-          try:
-              with urllib.request.urlopen(
-                  manifest_url, timeout=20
-              ) as response:
-                  manifest = json.load(response)
-              available = {
-                  item["name"]: item for item in manifest
-              }
-          except Exception as error:
-              print("Devicon manifest unavailable:", error)
-              available = {}
+          with urllib.request.urlopen(
+              manifest_url, timeout=30
+          ) as response:
+              manifest = json.load(response)
 
+          available = {
+              item["name"]: item
+              for item in manifest
+          }
+
+          # --------------------------------------
+          # Load Official/Existing Language Icon
+          # --------------------------------------
           def load_icon(language):
               key = aliases.get(
                   language,
-                  language.lower().replace(" ", "").replace("-", "")
+                  language.lower()
+                      .replace(" ", "")
+                      .replace("-", "")
               )
 
               item = available.get(key)
+
               if not item:
                   return None
 
-              versions = item.get("versions", {}).get("svg", [])
+              versions = item.get(
+                  "versions", {}
+              ).get("svg", [])
 
               variant = next(
-                  (v for v in [
-                      "original", "plain", "line"
-                  ] if v in versions),
+                  (
+                      version
+                      for version in [
+                          "original",
+                          "plain",
+                          "line"
+                      ]
+                      if version in versions
+                  ),
                   None
               )
 
-              if not variant:
+              if variant is None:
                   return None
 
               url = (
                   "https://raw.githubusercontent.com/"
-                  f"devicons/devicon/master/icons/{key}/"
-                  f"{key}-{variant}.svg"
+                  "devicons/devicon/master/icons/"
+                  f"{key}/{key}-{variant}.svg"
               )
 
               try:
                   with urllib.request.urlopen(
-                      url, timeout=12
+                      url, timeout=15
                   ) as response:
-                      svg = response.read()
+                      svg_data = response.read()
 
-                  png = cairosvg.svg2png(
-                      bytestring=svg,
-                      output_width=54,
-                      output_height=54
+                  png_data = cairosvg.svg2png(
+                      bytestring=svg_data,
+                      output_width=60,
+                      output_height=60
                   )
 
-                  return Image.open(io.BytesIO(png)).convert("RGBA")
+                  return Image.open(
+                      io.BytesIO(png_data)
+                  ).convert("RGBA")
+
               except Exception as error:
-                  print(f"Icon fallback: {language}: {error}")
+                  print(
+                      f"Icon unavailable: {language}: {error}"
+                  )
                   return None
 
-          # CloudEOM Dark Space
-          W = 900
+          # --------------------------------------
+          # CloudEOM Dark Theme
+          # --------------------------------------
+          WIDTH = 900
           COLS = 7
           CELL_W = 120
-          CELL_H = 112
-          ROWS = math.ceil(len(languages) / COLS)
-          HEADER = 128
-          FOOTER = 58
-          H = HEADER + ROWS * CELL_H + FOOTER
+          CELL_H = 114
 
-          img = Image.new("RGB", (W, H), "#0B1220")
+          ROWS = math.ceil(
+              len(languages) / COLS
+          )
+
+          HEADER = 130
+          FOOTER = 65
+
+          HEIGHT = (
+              HEADER
+              + ROWS * CELL_H
+              + FOOTER
+          )
+
+          img = Image.new(
+              "RGB",
+              (WIDTH, HEIGHT),
+              "#0B1220"
+          )
+
           draw = ImageDraw.Draw(img)
 
-          font_path = (
+          font_regular = (
               "/usr/share/fonts/truetype/dejavu/"
               "DejaVuSans.ttf"
           )
 
-          bold_path = (
+          font_bold = (
               "/usr/share/fonts/truetype/dejavu/"
               "DejaVuSans-Bold.ttf"
           )
 
-          font_title = ImageFont.truetype(bold_path, 26)
-          font_label = ImageFont.truetype(font_path, 12)
-          font_small = ImageFont.truetype(font_path, 12)
+          title_font = ImageFont.truetype(
+              font_bold, 26
+          )
 
+          label_font = ImageFont.truetype(
+              font_regular, 12
+          )
+
+          small_font = ImageFont.truetype(
+              font_regular, 12
+          )
+
+          icon_font = ImageFont.truetype(
+              font_bold, 16
+          )
+
+          # --------------------------------------
+          # Background
+          # --------------------------------------
           draw.rounded_rectangle(
-              (1, 1, W - 2, H - 2),
-              radius=16,
+              (1, 1, WIDTH - 2, HEIGHT - 2),
+              radius=18,
               outline="#29415F",
               width=2
           )
@@ -239,37 +363,55 @@ jobs:
               (30, 25),
               "CLOUDEOM / SOURCE CODE TELEMETRY",
               fill="#38BDF8",
-              font=font_small
+              font=small_font
           )
 
           draw.text(
-              (30, 54),
+              (30, 55),
               "Repository Languages",
               fill="#F1F5F9",
-              font=font_title
+              font=title_font
           )
 
           draw.text(
-              (30, 94),
-              f'{data["repositories"]} repositories / '
-              f'{len(languages)} languages',
+              (30, 98),
+              (
+                  f'{data["repositories"]} repositories'
+                  f' / {len(languages)} languages'
+              ),
               fill="#94A3B8",
-              font=font_small
+              font=small_font
           )
 
-          for i, language in enumerate(languages):
-              col = i % COLS
-              row = i // COLS
+          # --------------------------------------
+          # Icon Grid
+          # --------------------------------------
+          for index, language in enumerate(languages):
 
-              cx = 30 + col * CELL_W + CELL_W // 2
-              cy = HEADER + row * CELL_H + 37
+              col = index % COLS
+              row = index // COLS
 
-              radius = 34
+              cx = (
+                  30
+                  + col * CELL_W
+                  + CELL_W // 2
+              )
 
+              cy = (
+                  HEADER
+                  + row * CELL_H
+                  + 37
+              )
+
+              radius = 35
+
+              # Circular background
               draw.ellipse(
                   (
-                      cx - radius, cy - radius,
-                      cx + radius, cy + radius
+                      cx - radius,
+                      cy - radius,
+                      cx + radius,
+                      cy + radius
                   ),
                   fill="#172A43",
                   outline="#315779",
@@ -278,71 +420,111 @@ jobs:
 
               logo = load_icon(language)
 
-              if logo:
-                  x = cx - logo.width // 2
-                  y = cy - logo.height // 2
-                  img.paste(logo, (x, y), logo)
-              else:
-                  # 로고가 없는 언어는 원형 문자 아이콘
-                  abbreviation = "".join(
-                      word[0] for word in language.split()
-                  )[:3].upper()
-
-                  if not abbreviation:
-                      abbreviation = language[:2].upper()
-
-                  font_icon = ImageFont.truetype(
-                      bold_path, 17
+              if logo is not None:
+                  img.paste(
+                      logo,
+                      (
+                          cx - logo.width // 2,
+                          cy - logo.height // 2
+                      ),
+                      logo
                   )
+
+              else:
+                  # 로고가 없으면 해당 언어 이름 축약
+                  # 다른 언어 로고는 사용하지 않음
+                  words = language.split()
+
+                  if len(words) > 1:
+                      abbreviation = "".join(
+                          word[0] for word in words
+                      )[:3].upper()
+                  else:
+                      abbreviation = language[:3].upper()
 
                   draw.text(
                       (cx, cy),
                       abbreviation,
                       fill="#38BDF8",
-                      font=font_icon,
+                      font=icon_font,
                       anchor="mm"
                   )
 
-              # 언어 이름만 표시, 퍼센트 없음
+              # ----------------------------------
+              # Language Name
+              # ----------------------------------
               label = language
 
+              def label_width(value):
+                  box = draw.textbbox(
+                      (0, 0),
+                      value,
+                      font=label_font
+                  )
+                  return box[2] - box[0]
+
               while (
-                  draw.textbbox(
-                      (0, 0), label, font=font_label
-                  )[2] > CELL_W - 8
+                  label_width(label) > CELL_W - 8
                   and len(label) > 4
               ):
                   label = label[:-2] + "…"
 
               draw.text(
-                  (cx, cy + 44),
+                  (cx, cy + 45),
                   label,
                   fill="#D5E3F5",
-                  font=font_label,
+                  font=label_font,
                   anchor="mm"
               )
 
+          # --------------------------------------
+          # Footer
+          # --------------------------------------
           draw.line(
-              (30, H - 48, W - 30, H - 48),
+              (
+                  30,
+                  HEIGHT - 48,
+                  WIDTH - 30,
+                  HEIGHT - 48
+              ),
               fill="#29415F",
               width=1
           )
 
           draw.text(
-              (30, H - 31),
+              (30, HEIGHT - 31),
               "GITHUB LINGUIST / AUTO UPDATED",
               fill="#7A91AD",
-              font=font_small
+              font=small_font
           )
 
-          output = Path("metrics/all-languages.png")
-          output.parent.mkdir(parents=True, exist_ok=True)
-          img.save(output, optimize=True)
+          # --------------------------------------
+          # Save
+          # --------------------------------------
+          output = Path(
+              "metrics/all-languages.png"
+          )
 
-          print(f"Generated {output} with {len(languages)} icons")
+          output.parent.mkdir(
+              parents=True,
+              exist_ok=True
+          )
+
+          img.save(
+              output,
+              optimize=True
+          )
+
+          print(
+              f"Generated {output} "
+              f"with {len(languages)} languages"
+          )
           PY
 
-      - name: Commit Generated Image
+      # ==========================================
+      # 05. Commit & Push
+      # ==========================================
+      - name: Commit Language Icons
         shell: bash
         run: |
           set -e
@@ -358,9 +540,11 @@ jobs:
             exit 0
           fi
 
-          git commit -m "chore: update language icons [skip ci]"
+          git commit -m \
+            "chore: update language icons [skip ci]"
 
           for attempt in 1 2 3 4 5; do
+
             git fetch origin main
 
             if ! git rebase origin/main; then
@@ -376,4 +560,5 @@ jobs:
             sleep 3
           done
 
+          echo "Failed to push changes"
           exit 1
