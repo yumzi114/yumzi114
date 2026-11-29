@@ -16,13 +16,13 @@ concurrency:
 jobs:
   metrics:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
 
     steps:
 
       # ==========================================
       # 01. Repository Languages
-      # GitHub 저장소 전체의 언어별 코드 용량
+      # 저장소 전체 언어별 코드 용량
       # ==========================================
       - name: Repository Languages
         uses: lowlighter/metrics@master
@@ -43,15 +43,15 @@ jobs:
 
       # ==========================================
       # 02. Authored Code Languages
-      # Git 커밋 작성자 기준 실제 코드 변경 분석
-      # 기존 Recently Used Languages 대체
+      # 커밋 작성자 기준 코드 분석
+      # 기존 최근 Push 분석 대신 사용
       # ==========================================
       - name: Authored Code Languages
         uses: lowlighter/metrics@master
         with:
           token: ${{ secrets.METRICS_TOKEN }}
           user: yumzi114
-          filename: metrics/recent-languages.svg
+          filename: metrics/authored-languages.svg
           base: ""
           config_timezone: Asia/Seoul
 
@@ -65,12 +65,10 @@ jobs:
           plugin_languages_analysis_timeout: 60
           plugin_languages_analysis_timeout_repositories: 15
 
-          commits_authoring: yumzi114
-
 
       # ==========================================
       # 03. Starred Topics
-      # Star한 저장소의 기술 토픽
+      # Star한 저장소의 Topics
       # ==========================================
       - name: Starred Topics
         uses: lowlighter/metrics@master
@@ -79,16 +77,16 @@ jobs:
           user: yumzi114
           filename: metrics/topics.svg
           base: ""
+          config_timezone: Asia/Seoul
 
           plugin_topics: yes
           plugin_topics_mode: icons
-          plugin_topics_sort: stars
           plugin_topics_limit: 0
 
 
       # ==========================================
       # 04. Recently Starred
-      # 최근 Star한 오픈소스 저장소
+      # 최근 Star한 저장소
       # ==========================================
       - name: Recently Starred
         uses: lowlighter/metrics@master
@@ -97,6 +95,7 @@ jobs:
           user: yumzi114
           filename: metrics/recent-stars.svg
           base: ""
+          config_timezone: Asia/Seoul
 
           plugin_stars: yes
           plugin_stars_limit: 6
@@ -104,7 +103,7 @@ jobs:
 
       # ==========================================
       # 05. GitHub Followers
-      # 팔로워 프로필 표시
+      # 팔로워 아바타 표시
       # ==========================================
       - name: GitHub Followers
         uses: lowlighter/metrics@master
@@ -113,6 +112,7 @@ jobs:
           user: yumzi114
           filename: metrics/followers.svg
           base: ""
+          config_timezone: Asia/Seoul
 
           plugin_people: yes
           plugin_people_types: followers
@@ -122,7 +122,7 @@ jobs:
 
       # ==========================================
       # 06. Repository Contributors
-      # yumzi114 프로필 저장소 기여자
+      # 프로필 저장소 기여자
       # ==========================================
       - name: Repository Contributors
         uses: lowlighter/metrics@master
@@ -133,6 +133,7 @@ jobs:
           filename: metrics/contributors.svg
           base: ""
           template: repository
+          config_timezone: Asia/Seoul
 
           plugin_contributors: yes
           plugin_contributors_contributions: yes
