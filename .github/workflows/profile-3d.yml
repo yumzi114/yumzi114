@@ -1,0 +1,66 @@
+
+name: CloudEOM 3D Contribution
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "10 19 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cloudeom-profile-3d
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Generate 3D Contribution
+        uses: yoshi389111/github-profile-3d-contrib@latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: yumzi114
+
+      - name: Commit 3D Graph
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add profile-3d-contrib/
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+
+          git commit -m "chore: update 3D contribution [skip ci]"
+
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "Rebase conflict"
+              exit 1
+            fi
+
+            if git push origin HEAD:main; then
+              echo "3D contribution pushed"
+              exit 0
+            fi
+
+            sleep 3
+          done
+
+          echo "Failed to push after retries"
+          exit 1
