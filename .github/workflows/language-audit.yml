@@ -19,26 +19,22 @@ jobs:
     timeout-minutes: 20
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
 
-      - name: Analyze all languages and generate SVG
+      - name: Collect Repository Languages
         uses: actions/github-script@v8
         env:
           INCLUDE_PRIVATE: "true"
-          EXCLUDED_REPOSITORY: "f411_c_hal"
+          EXCLUDED_REPOSITORY: f411_c_hal
         with:
           github-token: ${{ secrets.METRICS_TOKEN }}
           script: |
             const fs = require("fs");
-
             const owner = "yumzi114";
-            const excluded = process.env.EXCLUDED_REPOSITORY;
-            const includePrivate =
-              process.env.INCLUDE_PRIVATE === "true";
 
             const repos = await github.paginate(
               github.rest.repos.listForAuthenticatedUser,
@@ -49,252 +45,304 @@ jobs:
             );
 
             const totals = {};
-            const breakdown = [];
-            let analyzed = 0;
+            let count = 0;
             let failures = 0;
 
             for (const repo of repos) {
-              if (repo.owner.login.toLowerCase() !== owner) {
-                continue;
-              }
-
-              if (repo.name === excluded) {
-                continue;
-              }
-
-              if (!includePrivate && repo.private) {
-                continue;
-              }
+              if (repo.owner.login.toLowerCase() !== owner) continue;
+              if (repo.name === process.env.EXCLUDED_REPOSITORY) continue;
+              if (process.env.INCLUDE_PRIVATE !== "true" && repo.private) continue;
 
               try {
-                const { data: languages } =
-                  await github.rest.repos.listLanguages({
-                    owner,
-                    repo: repo.name
-                  });
+                const { data } = await github.rest.repos.listLanguages({
+                  owner,
+                  repo: repo.name
+                });
 
-                analyzed++;
+                count++;
 
-                for (const [language, bytes] of
-                  Object.entries(languages)) {
-
-                  totals[language] =
-                    (totals[language] || 0) + bytes;
-
-                  breakdown.push({
-                    repository: repo.name,
-                    language,
-                    bytes,
-                    private: repo.private
-                  });
+                for (const [language, bytes] of Object.entries(data)) {
+                  totals[language] = (totals[language] || 0) + bytes;
                 }
-
               } catch (error) {
                 failures++;
-                core.warning(
-                  `${repo.name}: ${error.message}`
-                );
+                core.warning(`${repo.name}: ${error.message}`);
               }
             }
 
             if (failures > 0) {
-              core.setFailed(
-                `${failures} repositories could not be analyzed`
-              );
+              core.setFailed(`${failures} repositories failed`);
               return;
             }
 
             const languages = Object.entries(totals)
-              .filter(([_, bytes]) => bytes > 0)
+              .filter(([, bytes]) => bytes > 0)
               .sort((a, b) => b[1] - a[1]);
 
-            if (languages.length === 0) {
+            if (!languages.length) {
               core.setFailed("No languages found");
               return;
             }
 
-            const totalBytes = languages.reduce(
-              (sum, [_, bytes]) => sum + bytes,
-              0
-            );
-
-            const formatBytes = bytes => {
-              if (bytes >= 1048576) {
-                return (bytes / 1048576).toFixed(2) + " MiB";
-              }
-              if (bytes >= 1024) {
-                return (bytes / 1024).toFixed(1) + " KiB";
-              }
-              return bytes + " B";
-            };
-
-            const formatPercent = bytes => {
-              const pct = bytes / totalBytes * 100;
-              if (pct > 0 && pct < 0.01) {
-                return "<0.01%";
-              }
-              return pct.toFixed(2) + "%";
-            };
-
-            const escapeXML = value =>
-              String(value)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&apos;");
-
-            // Dark Space theme
-            const width = 900;
-            const rowHeight = 35;
-            const headerHeight = 125;
-            const footerHeight = 65;
-
-            const height =
-              headerHeight +
-              languages.length * rowHeight +
-              footerHeight;
-
-            const maxBytes = languages[0][1];
-
-            const palette = [
-              "#38BDF8",
-              "#22D3EE",
-              "#818CF8",
-              "#A78BFA",
-              "#34D399",
-              "#60A5FA",
-              "#F59E0B",
-              "#F472B6"
-            ];
-
-            const parts = [];
-
-            parts.push(
-              `<svg xmlns="http://www.w3.org/2000/svg" ` +
-              `width="${width}" height="${height}" ` +
-              `viewBox="0 0 ${width} ${height}">`
-            );
-
-            parts.push(`
-              <rect width="100%" height="100%"
-                rx="18" fill="#0B1220"/>
-              <rect x="1" y="1"
-                width="${width - 2}"
-                height="${height - 2}"
-                rx="18" fill="none"
-                stroke="#203653"/>
-              <text x="35" y="43"
-                fill="#38BDF8" font-size="13"
-                font-family="monospace">
-                CLOUDEOM / SOURCE CODE TELEMETRY
-              </text>
-              <text x="35" y="79"
-                fill="#F1F5F9" font-size="25"
-                font-weight="bold"
-                font-family="sans-serif">
-                All Repository Languages
-              </text>
-              <text x="35" y="105"
-                fill="#94A3B8" font-size="13"
-                font-family="monospace">
-                ${analyzed} repositories / ${languages.length} languages
-              </text>
-            `);
-
-            languages.forEach(([language, bytes], index) => {
-              const y = headerHeight + index * rowHeight;
-              const percent = formatPercent(bytes);
-              const size = formatBytes(bytes);
-              const barWidth = Math.max(
-                2,
-                Math.round(bytes / maxBytes * 290)
-              );
-              const color = palette[index % palette.length];
-
-              parts.push(`
-                <text x="35" y="${y + 17}"
-                  font-family="monospace"
-                  font-size="13" fill="#CBD5E1">
-                  ${escapeXML(language)}
-                </text>
-
-                <rect x="255" y="${y + 4}"
-                  width="290" height="15"
-                  rx="4" fill="#1E293B"/>
-
-                <rect x="255" y="${y + 4}"
-                  width="${barWidth}" height="15"
-                  rx="4" fill="${color}"/>
-
-                <text x="570" y="${y + 17}"
-                  font-family="monospace"
-                  font-size="13" fill="#E2E8F0">
-                  ${escapeXML(percent)}
-                </text>
-
-                <text x="735" y="${y + 17}"
-                  font-family="monospace"
-                  font-size="12" fill="#94A3B8">
-                  ${escapeXML(size)}
-                </text>
-              `);
-            });
-
-            parts.push(`
-              <line x1="35" y1="${height - 50}"
-                x2="865" y2="${height - 50}"
-                stroke="#203653"/>
-
-              <text x="35" y="${height - 23}"
-                font-family="monospace"
-                font-size="12" fill="#64748B">
-                GitHub Linguist / Repository Byte Statistics
-              </text>
-
-              <text x="865" y="${height - 23}"
-                text-anchor="end"
-                font-family="monospace"
-                font-size="12" fill="#38BDF8">
-                AUTO UPDATED
-              </text>
-            `);
-
-            parts.push("</svg>");
-
             fs.mkdirSync("metrics", { recursive: true });
 
             fs.writeFileSync(
-              "metrics/all-languages.svg",
-              parts.join("\n")
-            );
-
-            fs.writeFileSync(
-              "metrics/all-languages.json",
+              "languages-input.json",
               JSON.stringify({
-                analyzed_repositories: analyzed,
-                excluded_repositories: [excluded],
-                languages: Object.fromEntries(languages),
-                breakdown
-              }, null, 2)
+                repositories: count,
+                languages
+              })
             );
 
-            let summary = "# CloudEOM Language Audit\n\n";
-            summary += `Repositories: ${analyzed}\n\n`;
-            summary += `Languages: ${languages.length}\n\n`;
-            summary += `Excluded: ${excluded}\n\n`;
-            summary += "| Language | Size | Percent |\n";
-            summary += "|---|---:|---:|\n";
+            await core.summary
+              .addRaw(`# Languages\n\n${count} repositories / ${languages.length} languages`)
+              .write();
 
-            for (const [language, bytes] of languages) {
-              summary +=
-                `| ${language} | ${formatBytes(bytes)} ` +
-                `| ${formatPercent(bytes)} |\n`;
-            }
+      - name: Install Image Generator
+        run: |
+          python -m pip install --user pillow cairosvg
 
-            await core.summary.addRaw(summary).write();
+      - name: Generate Circular Language Icons
+        shell: bash
+        run: |
+          python - <<'PY'
+          import io
+          import json
+          import math
+          import urllib.request
+          from pathlib import Path
 
-      - name: Commit generated statistics
+          from PIL import Image, ImageDraw, ImageFont
+          import cairosvg
+
+          data = json.loads(Path("languages-input.json").read_text())
+          languages = [name for name, _ in data["languages"]]
+
+          # GitHub 언어 이름 -> Devicon 이름
+          aliases = {
+              "C++": "cplusplus",
+              "C#": "csharp",
+              "JavaScript": "javascript",
+              "TypeScript": "typescript",
+              "Shell": "bash",
+              "Vim Script": "vim",
+              "Vim Snippet": "vim",
+              "Objective-C": "objectivec",
+              "PLpgSQL": "postgresql",
+              "TSQL": "microsoftsqlserver",
+              "Dockerfile": "docker",
+              "Makefile": "cmake",
+              "GLSL": "opengl",
+              "SCSS": "sass",
+              "SystemVerilog": "verilog",
+              "ARM Assembly": "assembly",
+              "Batchfile": "windows11",
+          }
+
+          manifest_url = (
+              "https://raw.githubusercontent.com/"
+              "devicons/devicon/master/devicon.json"
+          )
+
+          try:
+              with urllib.request.urlopen(
+                  manifest_url, timeout=20
+              ) as response:
+                  manifest = json.load(response)
+              available = {
+                  item["name"]: item for item in manifest
+              }
+          except Exception as error:
+              print("Devicon manifest unavailable:", error)
+              available = {}
+
+          def load_icon(language):
+              key = aliases.get(
+                  language,
+                  language.lower().replace(" ", "").replace("-", "")
+              )
+
+              item = available.get(key)
+              if not item:
+                  return None
+
+              versions = item.get("versions", {}).get("svg", [])
+
+              variant = next(
+                  (v for v in [
+                      "original", "plain", "line"
+                  ] if v in versions),
+                  None
+              )
+
+              if not variant:
+                  return None
+
+              url = (
+                  "https://raw.githubusercontent.com/"
+                  f"devicons/devicon/master/icons/{key}/"
+                  f"{key}-{variant}.svg"
+              )
+
+              try:
+                  with urllib.request.urlopen(
+                      url, timeout=12
+                  ) as response:
+                      svg = response.read()
+
+                  png = cairosvg.svg2png(
+                      bytestring=svg,
+                      output_width=54,
+                      output_height=54
+                  )
+
+                  return Image.open(io.BytesIO(png)).convert("RGBA")
+              except Exception as error:
+                  print(f"Icon fallback: {language}: {error}")
+                  return None
+
+          # CloudEOM Dark Space
+          W = 900
+          COLS = 7
+          CELL_W = 120
+          CELL_H = 112
+          ROWS = math.ceil(len(languages) / COLS)
+          HEADER = 128
+          FOOTER = 58
+          H = HEADER + ROWS * CELL_H + FOOTER
+
+          img = Image.new("RGB", (W, H), "#0B1220")
+          draw = ImageDraw.Draw(img)
+
+          font_path = (
+              "/usr/share/fonts/truetype/dejavu/"
+              "DejaVuSans.ttf"
+          )
+
+          bold_path = (
+              "/usr/share/fonts/truetype/dejavu/"
+              "DejaVuSans-Bold.ttf"
+          )
+
+          font_title = ImageFont.truetype(bold_path, 26)
+          font_label = ImageFont.truetype(font_path, 12)
+          font_small = ImageFont.truetype(font_path, 12)
+
+          draw.rounded_rectangle(
+              (1, 1, W - 2, H - 2),
+              radius=16,
+              outline="#29415F",
+              width=2
+          )
+
+          draw.text(
+              (30, 25),
+              "CLOUDEOM / SOURCE CODE TELEMETRY",
+              fill="#38BDF8",
+              font=font_small
+          )
+
+          draw.text(
+              (30, 54),
+              "Repository Languages",
+              fill="#F1F5F9",
+              font=font_title
+          )
+
+          draw.text(
+              (30, 94),
+              f'{data["repositories"]} repositories / '
+              f'{len(languages)} languages',
+              fill="#94A3B8",
+              font=font_small
+          )
+
+          for i, language in enumerate(languages):
+              col = i % COLS
+              row = i // COLS
+
+              cx = 30 + col * CELL_W + CELL_W // 2
+              cy = HEADER + row * CELL_H + 37
+
+              radius = 34
+
+              draw.ellipse(
+                  (
+                      cx - radius, cy - radius,
+                      cx + radius, cy + radius
+                  ),
+                  fill="#172A43",
+                  outline="#315779",
+                  width=2
+              )
+
+              logo = load_icon(language)
+
+              if logo:
+                  x = cx - logo.width // 2
+                  y = cy - logo.height // 2
+                  img.paste(logo, (x, y), logo)
+              else:
+                  # 로고가 없는 언어는 원형 문자 아이콘
+                  abbreviation = "".join(
+                      word[0] for word in language.split()
+                  )[:3].upper()
+
+                  if not abbreviation:
+                      abbreviation = language[:2].upper()
+
+                  font_icon = ImageFont.truetype(
+                      bold_path, 17
+                  )
+
+                  draw.text(
+                      (cx, cy),
+                      abbreviation,
+                      fill="#38BDF8",
+                      font=font_icon,
+                      anchor="mm"
+                  )
+
+              # 언어 이름만 표시, 퍼센트 없음
+              label = language
+
+              while (
+                  draw.textbbox(
+                      (0, 0), label, font=font_label
+                  )[2] > CELL_W - 8
+                  and len(label) > 4
+              ):
+                  label = label[:-2] + "…"
+
+              draw.text(
+                  (cx, cy + 44),
+                  label,
+                  fill="#D5E3F5",
+                  font=font_label,
+                  anchor="mm"
+              )
+
+          draw.line(
+              (30, H - 48, W - 30, H - 48),
+              fill="#29415F",
+              width=1
+          )
+
+          draw.text(
+              (30, H - 31),
+              "GITHUB LINGUIST / AUTO UPDATED",
+              fill="#7A91AD",
+              font=font_small
+          )
+
+          output = Path("metrics/all-languages.png")
+          output.parent.mkdir(parents=True, exist_ok=True)
+          img.save(output, optimize=True)
+
+          print(f"Generated {output} with {len(languages)} icons")
+          PY
+
+      - name: Commit Generated Image
         shell: bash
         run: |
           set -e
@@ -303,16 +351,14 @@ jobs:
           git config user.email \
             "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add metrics/all-languages.svg
-          git add metrics/all-languages.json
+          git add metrics/all-languages.png
 
           if git diff --cached --quiet; then
             echo "No changes"
             exit 0
           fi
 
-          git commit -m \
-            "chore: update language statistics [skip ci]"
+          git commit -m "chore: update language icons [skip ci]"
 
           for attempt in 1 2 3 4 5; do
             git fetch origin main
@@ -323,12 +369,11 @@ jobs:
             fi
 
             if git push origin HEAD:main; then
-              echo "Statistics updated"
+              echo "Language icons updated"
               exit 0
             fi
 
             sleep 3
           done
 
-          echo "Push failed"
           exit 1
