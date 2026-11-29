@@ -51,3 +51,10 @@
 <div align="center">
   <a href="https://www.cloudeom.com/"><strong>CLOUDEOM</strong></a> · SOFTWARE FOR ENGINEERING SYSTEMS
 </div>
+### GitHub Activity
+
+![Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=yumzi114&theme=github-compact)
+
+### GitHub Stats
+
+![GitHub Stats](https://github-readme-stats.vercel.app/api?username=yumzi114&show_icons=true&theme=tokyonight)
