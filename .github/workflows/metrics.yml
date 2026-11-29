@@ -83,7 +83,8 @@ jobs:
           base: ""
           plugin_people: yes
           plugin_people_types: followers
-          plugin_people_limit: 40
+          plugin_people_limit: 150
+          plugin_people_size: 40
 
       # 6. Repository Contributors
       - name: Repository Contributors
