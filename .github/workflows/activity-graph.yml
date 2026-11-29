@@ -1,4 +1,5 @@
-name: Activity Graph
+
+name: CloudEOM Activity Graph
 
 on:
   workflow_dispatch:
@@ -8,13 +9,53 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: activity-graph-main
+  cancel-in-progress: false
+
 jobs:
   activity-graph:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
 
-      - uses: alexcerezo/activity-graph@v1
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Generate Activity Graph
+        uses: alexcerezo/activity-graph@v1
         with:
           username: yumzi114
           token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Retry Push if Remote Changed
+        if: success() || failure()
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Graph Action이 이미 성공적으로 push했다면 종료
+          if git merge-base --is-ancestor HEAD origin/main; then
+            exit 0
+          fi
+
+          # 원격 main의 최신 변경 내용을 반영하고 재시도
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              exit 1
+            fi
+
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+
+            sleep 3
+          done
+
+          exit 1
